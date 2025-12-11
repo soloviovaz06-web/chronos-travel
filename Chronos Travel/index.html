@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos Travel | Туры во времени</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<canvas id="starfield"></canvas>
+
+<div class="cursor" id="customCursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<div class="preloader" id="preloader">
+    <div class="preloader__content">
+        <div class="preloader__spinner"></div>
+        <h2 class="preloader__text">CHRONOS SYSTEM</h2>
+        <p class="preloader__status">INITIALIZING TIME MODULES...</p>
+    </div>
+</div>
+<body>
+
+    <div class="scroll-progress" id="progressBar"></div>
+   <header class="header">
+    <div class="header__container">
+        <a href="#" class="header__logo">Chronos Travel</a>
+        <nav class="header__nav">
+            <ul class="nav__list">
+                <li class="nav__item"><a href="#calculator" class="nav__link">Подобрать тур</a></li>
+                <li class="nav__item"><a href="#tours" class="nav__link">Туры</a></li>
+                <li class="nav__item"><a href="#reviews" class="nav__link">Отзывы</a></li>
+                <li class="nav__item"><a href="#guarantees" class="nav__link">Гарантии</a></li>
+                <li class="nav__item"><a href="#contacts" class="nav__link">Контакты</a></li>
+                
+                <li class="nav__item" id="creditsLink" style="display: none;">
+                    <a href="#" class="nav__link credits-display">
+                        <span id="userBalance">0</span> CR
+                        <span class="plus-icon">+</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="header__auth">
+            <button id="loginBtn" class="hero__button hero__button--small">ВОЙТИ</button>
+            <div id="userProfileIcon" class="profile-icon" style="display: none;">
+                <img id="avatarImg" src="https://i.pravatar.cc/150?img=11" alt="Profile">
+            </div>
+        </div>
+    </div>
+</header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero__container">
+                <h1 class="hero__title">Устали от 2025 года?</h1>
+                <p class="hero__subtitle">Проведите выходные в Юрском периоде или выпейте чая с Наполеоном.</p>
+                <button class="hero__button" onclick="document.getElementById('calculator').scrollIntoView({behavior: 'smooth'})">
+    <span></span><span></span><span></span><span></span>
+    Начать путешествие
+</button>
+            </div>
+        </section>
+
+        <section class="calculator" id="calculator">
+            <div class="calculator__container">
+                <h2 class="services__title">Пульт управления временем</h2>
+                
+                <div class="calculator__panel">
+                    <div class="calculator__group">
+                        <label class="calculator__label">Введите год назначения:</label>
+                        <input type="number" id="yearInput" class="calculator__input" placeholder="Например: 1980 или -500">
+                        <span class="calculator__era-display" id="eraDisplay">Эпоха не определена</span>
+                    </div>
+
+                    <div class="calculator__group">
+                        <label class="calculator__label">Выберите локацию:</label>
+                        <select id="locationSelect" class="calculator__select" disabled>
+                            <option value="">Сначала введите год</option>
+                        </select>
+                    </div>
+
+                    <div class="calculator__actions">
+                        <div class="calculator__price-box">
+                            <span>Стоимость:</span>
+                            <strong id="priceValue">0</strong> 
+                            <span>credits</span>
+                        </div>
+                        <div class="calculator__buttons">
+                            <button id="calcBtn" class="hero__button hero__button--small">Рассчитать</button>
+                            <button id="bookBtn" class="hero__button">Забронировать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="catalog" id="tours">
+            <div class="catalog__container">
+                <h2 class="services__title">Каталог временных направлений</h2>
+                <p class="section-description">Выберите один из 40 доступных маршрутов или воспользуйтесь поиском.</p>
+                
+                <div class="catalog__filters">
+                    <div class="filter__group">
+                        <label>Поиск по названию:</label>
+                        <input type="text" id="searchTours" placeholder="Например: Рим, Марс...">
+                    </div>
+                    <div class="filter__group">
+                        <label>Эпоха:</label>
+                        <select id="filterEra">
+                            <option value="all">Все эпохи</option>
+                            </select>
+                    </div>
+                    <div class="filter__group">
+                        <label>Макс. цена (credits): <span id="priceRangeValue">50000</span></label>
+                        <input type="range" id="filterPrice" min="1000" max="50000" step="500" value="50000">
+                    </div>
+                </div>
+
+                <div class="catalog__grid" id="toursGrid">
+                    </div>
+            </div>
+        </section>
+        
+        <section class="reviews" id="reviews">
+            <div class="reviews__container">
+                <h2 class="reviews__title">Отзывы</h2>
+                <div class="reviews__grid">
+    <blockquote class="review-card">
+        <p class="review-card__text">«Это было невероятно! Видел динозавров своими глазами. Правда, велоцираптор пытался съесть мой айфон.»</p>
+        <cite class="review-card__author">— Иван, тур -65 млн лет</cite>
+    </blockquote>
+
+    <blockquote class="review-card">
+        <p class="review-card__text">«Вернулся в 2009. Купил пиццу за 10 000 биткоинов. Теперь я знаю, что такое настоящая боль. Но сервис отличный!»</p>
+        <cite class="review-card__author">— Олег, тур 2009 год</cite>
+    </blockquote>
+
+    <blockquote class="review-card">
+        <p class="review-card__text">«Круиз на Титанике. Музыка отличная, айсберг впечатляющий. Эвакуировался за 5 минут до столкновения. 10/10.»</p>
+        <cite class="review-card__author">— Елена, тур 1912 год</cite>
+    </blockquote>
+
+    <blockquote class="review-card">
+        <p class="review-card__text">«Сидел под яблоней с Ньютоном. Честно говоря, я сам кинул в него это яблоко, потому что он слишком долго тупил.»</p>
+        <cite class="review-card__author">— Аноним, тур 1666 год</cite>
+    </blockquote>
+
+    <blockquote class="review-card">
+        <p class="review-card__text">«Марс в 2300 году просто сказка! Гравитация низкая, спина перестала болеть. Но кибер-шаурма на вокзале так себе.»</p>
+        <cite class="review-card__author">— Дмитрий, тур 2300 год</cite>
+    </blockquote>
+
+    <blockquote class="review-card">
+        <p class="review-card__text">«Подарил молодому себе спортивный альманах. Теперь я владелец казино. Спасибо Chronos Travel!»</p>
+        <cite class="review-card__author">— Марти, тур 1955 год</cite>
+    </blockquote>
+</div>
+            </div>
+        </section>
+        <section class="guarantees" id="guarantees">
+    <div class="guarantees__container">
+        <h2 class="services__title">Протоколы Безопасности</h2>
+        
+        <div class="guarantees__grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+            <div class="service-card">
+                <h3 class="service-card__title">🛡️ Страховка от парадоксов</h3>
+                <p style="color: #aaa;">
+                    Если вы случайно убьете своего дедушку, система <strong>Auto-Fix™</strong> автоматически создаст ветку реальности, где вы все равно родитесь.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3 class="service-card__title">🦋 Эффект Бабочки</h3>
+                <p style="color: #aaa;">
+                    Скафандры оснащены подавителями. Вы можете чихнуть на динозавра, и это не обвалит биткоин в 2025 году.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3 class="service-card__title">🚑 Экстренная эвакуация</h3>
+                <p style="color: #aaa;">
+                    Кнопка паники на браслете мгновенно перенесет вас в безопасную зону, если вас попытаются сжечь на костре.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+    </main>
+
+   <footer class="footer" id="contacts">
+    <div class="footer__container">
+        <div class="footer__info">
+            <span class="footer__logo" style="font-size: 1.5rem; color: #fff; display: block; margin-bottom: 15px;">Chronos Travel</span>
+            <p class="footer__text" style="color: #888; max-width: 300px;">
+                Первый туроператор 4-го измерения. Мы открываем двери в прошлое, чтобы вы ценили настоящее.
+            </p>
+            <p class="footer__text" style="margin-top: 10px; color: #555;">Лицензия №42-TIME-X.</p>
+        </div>
+
+        <div class="footer__contacts">
+            <h4 style="color: #fff; margin-bottom: 15px; text-transform: uppercase;">Связь с базой</h4>
+            
+            <div style="margin-bottom: 10px;">
+                <span style="color: #00f3ff;">📍 Адрес:</span>
+                <p style="color: #ccc;">Москва, 2025 год, Сектор "Альфа"</p>
+            </div>
+            
+            <div style="margin-bottom: 10px;">
+                <span style="color: #00f3ff;">📞 Квантофон:</span>
+                <p style="color: #ccc;">+7 (999) 000-00-00</p>
+            </div>
+            
+            <div style="margin-top: 15px;">
+                <p style="font-size: 0.8rem; color: #666;">
+                    Режим работы:<br>
+                    Вчера: 09:00 - 18:00<br>
+                    Завтра: Круглосуточно
+                </p>
+            </div>
+        </div>
+    </div>
+    </footer>
+
+    <div class="modal" id="authModal">
+    <div class="modal__content auth-content">
+        <span class="modal__close" onclick="closeModal('authModal')">&times;</span>
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchAuth('login')">Вход</button>
+            <button class="auth-tab" onclick="switchAuth('register')">Регистрация</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active">
+            <input type="text" id="loginIdentifier" placeholder="Email или Телефон" required class="calculator__input">
+            <input type="password" id="loginPassword" placeholder="Пароль" required class="calculator__input">
+            <button type="submit" class="hero__button full-width">Войти в систему</button>
+        </form>
+
+        <form id="registerForm" class="auth-form">
+            <div class="input-group-row">
+                <input type="text" id="regName" placeholder="Имя" required class="calculator__input">
+                <input type="text" id="regSurname" placeholder="Фамилия" required class="calculator__input">
+                <input type="text" id="regPatronymic" placeholder="Отчество" class="calculator__input">
+            </div>
+            <input type="text" id="regContact" placeholder="Email или Телефон" required class="calculator__input">
+            <input type="password" id="regPassword" placeholder="Придумайте пароль" required class="calculator__input">
+            <button type="submit" class="hero__button full-width">Создать аккаунт</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="profileModal">
+    <div class="modal__content profile-content">
+        <span class="modal__close" onclick="closeModal('profileModal')">&times;</span>
+        <h2 class="modal-title">Личное дело</h2>
+        
+        <div class="profile-header">
+            <div class="profile-avatar-edit">
+                <img id="profileAvatarBig" src="" alt="Avatar">
+                <input type="file" id="avatarUpload" hidden accept="image/*">
+                <button onclick="document.getElementById('avatarUpload').click()" class="edit-btn">📷</button>
+            </div>
+            <div class="profile-info">
+                <input type="text" id="profileNickname" class="calculator__input" placeholder="Никнейм">
+                <p id="profileFullName" style="color: #888; margin-top: 5px;">Иванов Иван Иванович</p>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+            <div class="stat-box">
+                <span>Баланс</span>
+                <strong id="profileBalance">0 CR</strong>
+            </div>
+            <div class="stat-box">
+                <span>Статус</span>
+                <strong style="color: var(--color-accent-primary);">Путешественник</strong>
+            </div>
+        </div>
+
+        <button id="saveProfileBtn" class="hero__button full-width" style="margin-top: 20px;">Сохранить изменения</button>
+        <button id="logoutBtn" class="tour-btn full-width" style="margin-top: 10px; border-color: red; color: red;">Выйти из системы</button>
+    </div>
+</div>
+
+<div class="modal" id="paymentModal">
+    <div class="modal__content payment-content">
+        <span class="modal__close" onclick="closeModal('paymentModal')">&times;</span>
+        <h2 class="modal-title">Покупка Кредитов</h2>
+        <p style="color: #aaa; margin-bottom: 20px;">Минимальное пополнение: 1000 CR</p>
+
+        <form id="paymentForm">
+            <label class="calculator__label">Количество кредитов:</label>
+            <input type="number" id="creditAmount" min="1000" value="1000" step="100" class="calculator__input" style="margin-bottom: 20px;">
+
+            <div class="credit-card">
+                <div class="card-front">
+                    <img src="https://cdn-icons-png.flaticon.com/512/6404/6404100.png" class="chip-img" width="40">
+                    <label>Номер карты</label>
+                    <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required class="card-input-transparent" id="cardNumber">
+                    
+                    <div class="card-row">
+                        <div class="card-col">
+                            <label>Срок (MM/YY)</label>
+                            <input type="text" placeholder="MM/YY" maxlength="5" required class="card-input-transparent" id="cardDate">
+                        </div>
+                        <div class="card-col">
+                            <label>CVV</label>
+                            <input type="password" placeholder="123" maxlength="3" required class="card-input-transparent" id="cardCvv">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="hero__button full-width" style="margin-top: 20px; background: var(--color-accent-secondary); border-color: var(--color-accent-secondary); color: white;">ОПЛАТИТЬ</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="bookingModal">
+    <div class="modal__content booking-content">
+        <span class="modal__close" onclick="closeModal('bookingModal')">&times;</span>
+        
+        <h2 id="bookingTitle" style="color: var(--color-accent-primary); margin-bottom: 5px;">Оформление тура</h2>
+        
+        <div style="background: rgba(0, 243, 255, 0.1); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid var(--color-accent-primary);">
+            <span style="color: #aaa; font-size: 0.9rem;">Итоговая стоимость:</span><br>
+            <strong id="bookingPriceDisplay" style="color: #fff; font-size: 1.8rem;">0 CR</strong>
+        </div>
+
+        <form id="tourBookingForm" style="text-align: left;">
+            
+            <div class="booking-section">
+                <label>Данные путешественника:</label>
+                <div class="input-group-row">
+                    <input type="text" id="bookName" placeholder="Имя" required class="calculator__input">
+                    <input type="text" id="bookSurname" placeholder="Фамилия" required class="calculator__input">
+                </div>
+                <input type="text" id="bookCity" placeholder="Ваш город" required class="calculator__input" style="margin-top: 10px;">
+            </div>
+
+            <div class="booking-section">
+                <label>Точка телепортации:</label>
+                <select id="bookStation" class="calculator__input">
+                    <option value="center">Центральная площадь</option>
+                    <option value="roof">Крыша небоскреба</option>
+                    <option value="airport">Аэропорт (Терминал X)</option>
+                </select>
+            </div>
+
+            <div class="booking-section">
+                <div class="input-group-row">
+                    <div style="flex: 1;">
+                        <label>Кол-во человек:</label>
+                        <select id="bookTravelers" class="calculator__input" onchange="recalcTotal()">
+                            <option value="1">1 человек</option>
+                            <option value="2">2 человека (x2)</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Длительность:</label>
+                        <select id="bookDuration" class="calculator__input" onchange="recalcTotal()">
+                            <option value="1">1 день</option>
+                            <option value="2">2 дня (x2)</option>
+                            <option value="3">3 дня (x3)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label>Дата отправления:</label>
+                    <input type="date" id="bookDate" required class="calculator__input">
+                </div>
+            </div>
+
+            <div class="booking-agreement">
+                <input type="checkbox" id="liabilityCheck" required>
+                <label for="liabilityCheck">
+                    Я подтверждаю, что Chronos Travel не несет ответственности за временные петли и встречи с динозаврами.
+                </label>
+            </div>
+
+            <button type="submit" class="hero__button full-width" style="margin-top: 15px;">ОПЛАТИТЬ</button>
+        </form>
+
+        <div id="bookingSuccess" style="display: none; text-align: center;">
+            <div style="font-size: 50px; margin-bottom: 20px;"></div>
+            <h3 style="color: #00f3ff;">БРОНЬ ОПЛАЧЕНА!</h3>
+            <p style="color: #ccc; margin: 20px 0;">Билеты отправлены в ваш нейро-интерфейс.</p>
+            <button onclick="closeModal('bookingModal')" class="tour-btn">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+            <div class="booking-section">
+                <div class="input-group-row">
+                    <div style="flex: 2;">
+                        <label>Дата отправления:</label>
+                        <input type="date" id="bookDate" required class="calculator__input">
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Длительность:</label>
+                        <select id="bookDuration" class="calculator__input">
+                            <option value="1">1 день</option>
+                            <option value="2">2 дня</option>
+                            <option value="3">3 дня</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-agreement">
+                <input type="checkbox" id="liabilityCheck" required>
+                <label for="liabilityCheck">
+                    Я подтверждаю, что компания <strong>Chronos Travel</strong> не несет ответственности за: 
+                    съедение динозаврами, потерю конечностей, случайное изменение истории, 
+                    встречу с самим собой и временные петли.
+                </label>
+            </div>
+
+            <button type="submit" class="hero__button full-width" style="margin-top: 15px;">ОПЛАТИТЬ И ТЕЛЕПОРТИРОВАТЬСЯ</button>
+        </form>
+
+        <div id="bookingSuccess" style="display: none; text-align: center;">
+            <div style="font-size: 50px; margin-bottom: 20px;"></div>
+            <h3 style="color: #00f3ff;">ОПЛАТА ПРОШЛА УСПЕШНО!</h3>
+            <p style="color: #ccc; margin: 20px 0;">
+                Координаты телепортации загружены в ваш нейро-интерфейс.<br>
+                Курьер прибудет в выбранную точку за 5 минут до прыжка.
+            </p>
+            <p style="color: var(--color-accent-secondary); font-weight: bold; font-size: 1.2rem;">
+                ПРИЯТНОГО ПУТЕШЕСТВИЯ ВО ВРЕМЕНИ!
+            </p>
+            <button onclick="closeModal('bookingModal')" class="tour-btn" style="margin-top: 20px;">Закрыть</button>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
